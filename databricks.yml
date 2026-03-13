@@ -1,0 +1,48 @@
+bundle:
+  name: maven_dab
+
+variables:
+  storage_account:
+    description: Azure Data Lake Storage account name
+    default: "sgkgrp4dbxtraining1"
+  container:
+    default: "mevan-market"
+  catalog_name:
+    default: "maven_market_uc"
+  base_path:
+    default: "abfss://mevan-market@sgkgrp4dbxtraining1.dfs.core.windows.net/"
+
+include: 
+  - src/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405615582485681.1.azuredatabricks.net/
+
+  test:
+    workspace:
+      host: https://adb-7405615582485681.1.azuredatabricks.net/
+
+    resources:
+      jobs:
+        maven_market_etl_job:
+          tasks:
+            - task_key: run_unit_tests
+              notebook_task:
+                notebook_path: tests/Maven_market/tests.py
+
+            - task_key: setup_environment
+              depends_on:
+                - task_key: run_unit_tests
+
+  prod:
+    workspace:
+      host: https://adb-7405615582485681.1.azuredatabricks.net/
+
+    resources:
+      pipelines:
+        pipeline_capstone_dbx:
+          development: false

@@ -1,0 +1,26 @@
+resources:
+  pipelines:
+    pipeline_capstone_dbx:
+      name: capstone_dbx_${bundle.target}
+      catalog: ${var.catalog_name}
+      target: maven_bronze
+      
+      libraries:
+        - notebook:
+            path: ./notebooks/01-Ingesting_data_from_ADLS.ipynb
+        - notebook:
+            path: ./notebooks/02-Ingesting_data_from_Kafka.ipynb
+        - notebook:
+            path: ./notebooks/03-Silver_Layer.ipynb
+        - notebook:
+            path: ./notebooks/04-Gold_Layer.ipynb
+        - notebook:
+            path: ./notebooks/05-Aggregations.ipynb
+
+      configuration:
+        bundle.storage_account: ${var.storage_account}
+        bundle.container: ${var.container}
+        bundle.catalog_name: ${var.catalog_name}
+
+      development: true
+      serverless: true

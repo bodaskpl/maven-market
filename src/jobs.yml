@@ -1,0 +1,15 @@
+resources:
+  jobs:
+    maven_market_etl_job:
+      name: Maven_Market_ETL_Orchestration
+      
+      tasks:
+        - task_key: setup_environment
+          notebook_task:
+            notebook_path: notebooks/setup.py
+
+        - task_key: run_dlt_pipeline
+          depends_on:
+            - task_key: setup_environment
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.pipeline_capstone_dbx.id}
